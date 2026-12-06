@@ -52,3 +52,61 @@ links.addEventListener("click", event => {
     document.querySelector(link.hash).focus();
   }
 });
+
+const projects = [
+  {
+    id: "inventory", category: "IT operations", title: "Device inventory",
+    image: "inventory.jpg", alt: "Illustrative inventory sheet with sample laptop IDs and a row flagged for review.",
+    description: "I cross-checked incoming school laptops against a master spreadsheet so devices could be accounted for before setup.",
+    notes: "I compared serial numbers from the receiving list with the master list. When two entries disagreed, I could go back to the device label before changing the record. The illustration uses fictional asset IDs."
+  },
+  {
+    id: "accessibility", category: "Web accessibility", title: "Parent resource pages",
+    image: "resources.jpg", alt: "Example parent resource page showing a main heading, a documents heading, and a descriptive link.",
+    description: "I reviewed a school’s parent resource pages and updated headings and document descriptions to make information easier to find.",
+    notes: "I organized related content under descriptive headings and added text alternatives for meaningful images. Where the same issue came from a shared template, I documented it for the website vendor."
+  },
+  {
+    id: "orders", category: "Interface design", title: "FIU shirt orders",
+    image: "orders.jpg", alt: "Illustrative shirt order prototype showing size choices and a review order button.",
+    description: "For a human-computer interaction course, I designed an Axure prototype for choosing a shirt and reviewing an order.",
+    notes: "I started with three sketches, then mapped the order flow into clickable screens. The review step gives a student a chance to check their choices before finishing."
+  }
+];
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+// Keep the project notes a visitor has opened available on refresh in this tab.
+function readOpenProjects() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem("portfolio-open-projects") || "[]");
+    return new Set(Array.isArray(saved) ? saved.map(project => project.id) : []);
+  } catch { return new Set(); }
+}
+
+const openIds = readOpenProjects();
+function renderProject(project) {
+  const card = element("article", "", "card");
+  const image = document.createElement("img");
+  Object.assign(image, { src: "images/" + project.image, alt: project.alt, width: 720, height: 450, loading: "lazy", decoding: "async" });
+  const details = document.createElement("details");
+  const summary = element("summary", "Project notes");
+  summary.setAttribute("aria-label", "Project notes for " + project.title);
+  details.open = openIds.has(project.id);
+  details.append(summary, element("p", project.notes));
+  details.addEventListener("toggle", () => {
+    if (details.open) openIds.add(project.id);
+    else openIds.delete(project.id);
+    const openProjects = projects.filter(item => openIds.has(item.id)).map(({ id, title }) => ({ id, title }));
+    try { sessionStorage.setItem("portfolio-open-projects", JSON.stringify(openProjects)); } catch { /* Notes remain usable. */ }
+  });
+  card.append(image, element("p", project.category, "category"), element("h3", project.title), element("p", project.description), details);
+  return card;
+}
+const gallery = document.querySelector("#gallery");
+for (const project of projects) gallery.append(renderProject(project));
