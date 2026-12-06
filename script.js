@@ -110,3 +110,42 @@ function renderProject(project) {
 }
 const gallery = document.querySelector("#gallery");
 for (const project of projects) gallery.append(renderProject(project));
+
+const form = document.querySelector("#contact-form");
+const fields = Array.from(form.querySelectorAll("[aria-describedby]"));
+const feedback = document.querySelector("#feedback");
+
+function validationMessage(field) {
+  const value = field.value.trim();
+  if (field.required && !value) return "Enter your " + field.id + ".";
+  if (field.minLength > 0 && value.length < field.minLength) {
+    return "Use at least " + field.minLength + " characters for your " + field.id + ".";
+  }
+  if (field.validity.typeMismatch) return "Enter an email address such as alex@example.com.";
+  if (!field.validity.valid) return field.validationMessage;
+  return "";
+}
+
+function validateField(field) {
+  const message = validationMessage(field);
+  document.getElementById(field.id + "-error").textContent = message;
+  field.setAttribute("aria-invalid", String(Boolean(message)));
+  return !message;
+}
+
+form.noValidate = true;
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const invalid = fields.filter(field => !validateField(field));
+  if (invalid.length) {
+    feedback.textContent = "Please check the highlighted fields. Each has a message explaining what to fix.";
+    invalid[0].focus();
+    return;
+  }
+  feedback.textContent = "Your message passed validation. This demo did not send or store it.";
+});
+form.addEventListener("input", event => {
+  feedback.textContent = "";
+  if (event.target.getAttribute("aria-invalid") === "true") validateField(event.target);
+});
+document.querySelector("#validate").disabled = false;
