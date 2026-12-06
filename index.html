@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Leandro Ramirez is an FIU Information Technology student in Miami. Explore his work in school IT support, web accessibility, and interface design.">
+  <title>Leandro Ramirez | Information Technology Portfolio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main-content">Skip to main content</a>
+  <header class="wrap masthead">
+    <a class="brand" href="#home" aria-label="Leandro Ramirez, home"><span class="mark" aria-hidden="true">lr.</span>Leandro Ramirez</a>
+    <nav aria-label="Main navigation">
+      <button id="menu" type="button" aria-expanded="false" aria-controls="links" hidden>Menu <span aria-hidden="true">☰</span></button>
+      <ul id="links">
+        <li><a href="#home">Home</a></li><li><a href="#about">About Me</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button id="theme" type="button" aria-label="Dark theme" aria-pressed="false" title="Toggle dark theme" hidden><span class="theme-symbol" aria-hidden="true"></span></button>
+  </header>
+  <main id="main-content" class="wrap" tabindex="-1">
+    <section id="home" class="hero" aria-labelledby="intro" tabindex="-1">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> IT portfolio / Miami, FL</p>
+        <h1 id="intro">Leandro<br><em>Ramirez.</em></h1>
+        <p class="lead">I study Information Technology at FIU and help teachers and students keep their classroom tech running.</p>
+        <div class="actions"><a class="primary" href="#projects">View my projects <span aria-hidden="true">↘</span></a><a class="secondary" href="#about">About me <span aria-hidden="true">→</span></a></div>
+      </div>
+      <img class="hero-photo" src="images/workstation.jpg" width="960" height="640" alt="A vintage desktop computer with a blue command prompt, keyboard, and mouse on a peach backdrop." fetchpriority="high">
+    </section>
+    <section id="projects" class="band" aria-labelledby="projects-title" tabindex="-1">
+      <p class="eyebrow">Project gallery</p><h2 id="projects-title">Selected work<span>.</span></h2>
+      <div id="gallery" class="gallery"></div>
+      <noscript><p>My projects include a school laptop inventory, a parent-resource accessibility review, and an FIU shirt ordering prototype. Enable JavaScript to explore their project notes.</p></noscript>
+    </section>
+    <section id="about" class="band split" aria-labelledby="about-title" tabindex="-1">
+      <div><p class="eyebrow">About me</p><h2 id="about-title">Behind the<br><em>help desk.</em></h2></div>
+      <div class="story"><p>When a classroom display goes blank, the teacher still has a room full of students. Working in school IT has taught me to start with a simple question: what does this person need to do next?</p><p>At Florida International University, I’m studying Information Technology and exploring how people use software. I like the overlap between troubleshooting and design. Sometimes the best fix is a clearer label or a guide someone can follow on their own.</p><p>Outside of work, I enjoy flying drones and editing footage. Framing a shot takes the same kind of patience as tracking down an intermittent problem.</p></div>
+    </section>
+    <section id="skills" class="band split" aria-labelledby="skills-title" tabindex="-1">
+      <div><p class="eyebrow">Skills</p><h2 id="skills-title">My toolkit<span>.</span></h2></div>
+      <table><caption>Skills I use at work and in class</caption><thead><tr><th scope="col">Area</th><th scope="col">How I use it</th></tr></thead>
+      <tbody><tr><th scope="row">IT support</th><td>Troubleshoot Windows laptops, classroom displays, printers, and AV equipment.</td></tr>
+      <tr><th scope="row">Excel</th><td>Compare device lists and flag serial numbers that need a second look.</td></tr>
+      <tr><th scope="row">Web development</th><td>Build responsive pages with HTML, CSS, and JavaScript.</td></tr>
+      <tr><th scope="row">Interface design</th><td>Map a task, sketch screens, and test a clickable prototype in Axure.</td></tr>
+      <tr><th scope="row">Accessibility</th><td>Review headings, image descriptions, and document structure.</td></tr></tbody></table>
+    </section>
+    <section id="contact" class="band split" aria-labelledby="contact-title" tabindex="-1">
+      <div><p class="eyebrow">Contact</p><h2 id="contact-title">Get in touch<span>.</span></h2><p class="form-intro">Try the contact form with sample details. It checks your message on this device. Nothing is sent or saved.</p></div>
+      <form id="contact-form">
+        <p class="form-note">Name, email, and message are required.</p>
+        <div class="pair">
+          <div><label for="name">Name</label><input id="name" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="name-error"><small id="name-error"></small></div>
+          <div><label for="email">Email</label><input id="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="email-error"><small id="email-error"></small></div>
+        </div>
+        <div class="pair"><div><label for="topic">Topic (optional)</label><select id="topic"><option>General inquiry</option><option>IT support</option><option>Web accessibility</option><option>Interface design</option></select></div>
+        <div><label for="date">Project date (optional)</label><input type="date" id="date" aria-describedby="date-error"><small id="date-error"></small></div></div>
+        <label for="message">Message</label><textarea id="message" rows="4" required minlength="10" maxlength="1500" aria-describedby="message-hint message-error"></textarea><span class="hint" id="message-hint">10–1,500 characters</span><small id="message-error"></small>
+        <label class="check" for="collab"><input id="collab" type="checkbox"> I’m interested in collaborating (optional)</label>
+        <button class="primary" type="submit" id="validate" disabled>Check message <span aria-hidden="true">→</span></button>
+        <noscript><p>Enable JavaScript to check your message.</p></noscript>
+        <p id="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+      </form>
+    </section>
+  </main>
+  <footer class="wrap"><span>© 2026 Leandro Ramirez</span><a href="#home">Back to top <span aria-hidden="true">↑</span></a></footer>
+</body>
+</html>
