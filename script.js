@@ -124,7 +124,11 @@ function validationMessage(field) {
   if (field.minLength > 0 && value.length < field.minLength) {
     return "Use at least " + field.minLength + " characters for your " + field.id + ".";
   }
-  if (field.validity.typeMismatch) return "Enter an email address such as alex@example.com.";
+  if (field.validity.typeMismatch) {
+    if (!value.includes("@")) return "Add an @ followed by the domain, as in alex@example.com.";
+    if (value.endsWith("@")) return "Add the domain after the @, as in alex@example.com.";
+    return "Check both parts of the email address, as in alex@example.com.";
+  }
   if (!field.validity.valid) return field.validationMessage;
   return "";
 }
