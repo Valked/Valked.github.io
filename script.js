@@ -99,15 +99,18 @@ function renderProject(project) {
   summary.setAttribute("aria-label", "Project notes for " + project.title);
   details.open = openIds.has(project.id);
   details.append(summary, element("p", project.notes));
-  details.addEventListener("toggle", () => {
-    if (details.open) openIds.add(project.id);
-    else openIds.delete(project.id);
-    const openProjects = projects.filter(item => openIds.has(item.id)).map(({ id, title }) => ({ id, title }));
-    try { sessionStorage.setItem("portfolio-open-projects", JSON.stringify(openProjects)); } catch { /* Notes remain usable. */ }
-  });
+  details.dataset.project = project.id;
+  details.addEventListener("toggle", saveOpenProjects);
   card.append(image, element("p", project.category, "category"), element("h3", project.title), element("p", project.description), details);
   return card;
 }
+function saveOpenProjects() {
+  const expanded = new Set(Array.from(document.querySelectorAll("details[open]"), node => node.dataset.project));
+  const openProjects = projects.filter(item => expanded.has(item.id)).map(({ id, title }) => ({ id, title }));
+  try { sessionStorage.setItem("portfolio-open-projects", JSON.stringify(openProjects)); } catch { /* Notes remain usable. */ }
+}
+window.addEventListener("pagehide", saveOpenProjects);
+
 const gallery = document.querySelector("#gallery");
 for (const project of projects) gallery.append(renderProject(project));
 
